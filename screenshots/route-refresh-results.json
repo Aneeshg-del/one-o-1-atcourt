@@ -1,0 +1,44 @@
+[
+  {
+    "route": "/",
+    "width": 1366,
+    "before": "Come for\nthe coffee.\nStay for\nthe play.",
+    "after": "Come for\nthe coffee.\nStay for\nthe play.",
+    "refreshRetained": true
+  },
+  {
+    "route": "/coffee",
+    "width": 1366,
+    "before": "A slower\nkind of good.",
+    "after": "A slower\nkind of good.",
+    "refreshRetained": true
+  },
+  {
+    "route": "/courts",
+    "width": 1366,
+    "before": "MAKE YOUR\nNEXT MOVE.",
+    "after": "MAKE YOUR\nNEXT MOVE.",
+    "refreshRetained": true
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "before": "Come for\nthe coffee.\nStay for\nthe play.",
+    "after": "Come for\nthe coffee.\nStay for\nthe play.",
+    "refreshRetained": true
+  },
+  {
+    "route": "/coffee",
+    "width": 390,
+    "before": "A slower\nkind of good.",
+    "after": "A slower\nkind of good.",
+    "refreshRetained": true
+  },
+  {
+    "route": "/courts",
+    "width": 390,
+    "before": "MAKE YOUR\nNEXT MOVE.",
+    "after": "MAKE YOUR\nNEXT MOVE.",
+    "refreshRetained": true
+  }
+]
