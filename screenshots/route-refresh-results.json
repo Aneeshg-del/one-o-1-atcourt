@@ -2,15 +2,15 @@
   {
     "route": "/",
     "width": 1366,
-    "before": "Come for\nthe coffee.\nStay for\nthe play.",
-    "after": "Come for\nthe coffee.\nStay for\nthe play.",
+    "before": "COME FOR THE COFFEE. STAY FOR THE PLAY.",
+    "after": "COME FOR THE COFFEE. STAY FOR THE PLAY.",
     "refreshRetained": true
   },
   {
     "route": "/coffee",
     "width": 1366,
-    "before": "A slower\nkind of good.",
-    "after": "A slower\nkind of good.",
+    "before": "Pick your glass.",
+    "after": "Pick your glass.",
     "refreshRetained": true
   },
   {
@@ -23,15 +23,15 @@
   {
     "route": "/",
     "width": 390,
-    "before": "Come for\nthe coffee.\nStay for\nthe play.",
-    "after": "Come for\nthe coffee.\nStay for\nthe play.",
+    "before": "COME FOR THE COFFEE. STAY FOR THE PLAY.",
+    "after": "COME FOR THE COFFEE. STAY FOR THE PLAY.",
     "refreshRetained": true
   },
   {
     "route": "/coffee",
     "width": 390,
-    "before": "A slower\nkind of good.",
-    "after": "A slower\nkind of good.",
+    "before": "Pick your glass.",
+    "after": "Pick your glass.",
     "refreshRetained": true
   },
   {

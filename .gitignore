@@ -1,0 +1,25 @@
+# Generated dependencies, builds and checks
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local secrets / service state (no services connected)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Editor / operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local logs and archives
+*.log
+npm-debug.log*
+*.zip

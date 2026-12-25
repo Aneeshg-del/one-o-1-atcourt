@@ -1,247 +1,307 @@
-/* atCOURT is coral, yellow, bold and playful. Shared structure stays in shared.css. */
-.sport-card,
+/* Dedicated distinct atCOURT Badminton page */
+.courts-page {
+  background: #0c0c0c;
+  color: #f4f3ef;
+  padding-top: var(--nav-h);
+}
+
 .courts-hero {
-  background: var(--court-red);
-  color: var(--cream);
-}
-.sport-card h2,
-.courts-page h1,
-.court-details h2,
-.booking h2 {
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.065em;
-  line-height: 0.97;
-}
-.sport-card h2 span,
-.courts-page h1 span {
-  color: var(--court-yellow);
-}
-.courts-hero h1 {
-  font-size: clamp(55px, 11.7vw, 90px);
-}
-.courts-hero h1 span {
-  font-style: italic;
-}
-.club-note {
-  display: block;
-  margin-top: 30px;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-}
-.court-art {
-  position: relative;
-  overflow: hidden;
-  min-height: 390px;
-  background: var(--court-coral);
-  color: var(--court-ink);
-}
-.court-lines {
-  position: absolute;
-  inset: 15% 17%;
-  border: 3px solid var(--cream);
-  transform: rotate(-24deg) scale(1.3);
-  opacity: 0.7;
-}
-.court-lines::before,
-.court-lines::after,
-.court-lines i,
-.court-lines b,
-.court-lines em {
-  content: "";
-  position: absolute;
-  border: 1px solid var(--cream);
-}
-.court-lines::before {
-  inset: 9% 0;
-}
-.court-lines::after {
-  inset: 0 8%;
-}
-.court-lines i {
-  left: 0;
-  right: 0;
-  top: 50%;
-}
-.court-lines b {
-  top: 25%;
-  bottom: 25%;
-  left: 50%;
-}
-.court-lines em {
-  left: 0;
-  right: 0;
-  top: 25%;
-  bottom: 25%;
-}
-.court-label {
-  position: absolute;
-  left: 24px;
-  top: 24px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-.art-label {
-  position: absolute;
-  bottom: 18px;
-  left: 24px;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-.shuttle {
-  position: absolute;
-  right: 16%;
-  top: 22%;
-  width: 110px;
-  height: 155px;
-  color: var(--cream);
-  filter: drop-shadow(10px 18px 8px #722c2740);
-  transform: rotate(30deg);
-}
-.court-stamp {
-  position: absolute;
-  left: 14%;
-  bottom: 18%;
-  font-weight: 900;
-  font-size: 21px;
-  line-height: 0.92;
-  transform: rotate(-12deg);
-  background: var(--court-yellow);
-  padding: 21px;
-  border-radius: 50%;
-  border: 2px solid var(--court-ink);
-}
-.court-stamp > span {
-  position: absolute;
-  font-size: 45px;
-  right: -28px;
-  top: -18px;
-}
-.club-strip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: 23px var(--gutter);
-  background: var(--court-yellow);
-  color: var(--court-ink);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-}
-.club-strip span:nth-child(n + 4) {
-  display: none;
-}
-.court-details {
-  background: var(--cream);
-  color: var(--court-ink);
-}
-.court-details h2 span {
-  color: var(--court-red);
-  font-style: italic;
-}
-.details-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
-  margin-top: 45px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.details-grid > div {
-  border-top: 1px solid #c2b8a4;
-  padding-top: 20px;
+
+.courts-hero-copy {
+  padding: clamp(36px, 5vw, 68px) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
 }
-.detail-number {
+
+.courts-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--volt);
+}
+
+.courts-hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 9vw, 118px);
+  line-height: 0.9;
+}
+
+.courts-hero-copy h1 span {
+  color: var(--volt);
+}
+
+.courts-hero-copy p {
+  max-width: 44ch;
+  color: rgba(244, 243, 239, 0.72);
+  font-size: 15px;
+}
+
+.btn-volt {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--court-yellow);
-  border: 1px solid var(--court-ink);
-  font-size: 14px;
-  font-weight: 800;
-  transform: rotate(-10deg);
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--volt);
+  color: #0c0c0c;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.details-grid h3 {
-  font-size: 23px;
-  margin: 22px 0 16px;
-  letter-spacing: -0.035em;
-  font-weight: 800;
+
+.btn-volt:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
-.details-grid p {
-  color: #63554d;
-  font-size: 14px;
-  max-width: 430px;
+
+.courts-hero-visual {
+  min-height: 360px;
+  background: #141414;
+  position: relative;
 }
-.status {
-  display: block;
-  color: #a83429;
+
+.court-blueprint {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    #141414;
+  background-size: 44px 44px;
+}
+
+.court-blueprint svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.blueprint-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(244, 243, 239, 0.65);
+  z-index: 3;
+}
+
+.blueprint-chip {
+  color: var(--volt);
+  background: rgba(12, 12, 12, 0.88);
+  border: 1px solid rgba(216, 255, 62, 0.5);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.blueprint-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  margin-top: 22px;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(12, 12, 12, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
-.booking {
-  background: var(--court-yellow);
-  color: var(--court-ink);
-  text-align: center;
+
+.courts-specs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.booking h2 {
-  display: inline-block;
-  position: relative;
-  font-size: clamp(62px, 6.8vw, 100px);
+
+.courts-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
-.booking-star {
-  position: absolute;
-  right: -16px;
-  top: -25px;
-  font-size: 30px;
-  color: var(--court-red);
-  transform: rotate(12deg);
+
+.spec-item {
+  padding: 28px var(--gutter);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.booking p:not(.eyebrow) {
-  max-width: 470px;
-  margin: 26px auto;
+
+.spec-item span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(244, 243, 239, 0.54);
+}
+
+.spec-item strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--volt);
+}
+
+.courts-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pillar-card {
+  padding: 40px var(--gutter);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pillar-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--volt);
+}
+
+.pillar-card h2 {
+  font-family: var(--font-cond);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.pillar-card p {
   font-size: 14px;
+  color: rgba(244, 243, 239, 0.72);
+  flex: 1 1 auto;
 }
-.booking .button {
-  background: var(--court-ink);
-  color: var(--cream);
+
+.pillar-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
 }
-.booking .fine-print {
-  font-size: 11px !important;
-  color: #63554d;
+
+.pillar-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(216, 255, 62, 0.45);
+  border-radius: 999px;
+  color: var(--volt);
 }
-@media (min-width: 700px) {
-  .courts-hero h1 {
-    font-size: clamp(58px, 6.5vw, 92px);
+
+.pillar-note {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(244, 243, 239, 0.56);
+}
+
+.courts-booking {
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+  display: grid;
+  place-items: center;
+}
+
+.digital-pass {
+  width: min(560px, 100%);
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 22px;
+  background: #141414;
+  border: 1.5px solid rgba(216, 255, 62, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.65);
+}
+
+.pass-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.pass-top strong {
+  font-family: var(--font-cond);
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--volt);
+}
+
+.pass-mid h2 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 56px);
+  color: #f4f3ef;
+}
+
+.pass-mid p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgba(244, 243, 239, 0.72);
+}
+
+.pass-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.pass-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(244, 243, 239, 0.5);
+  padding-bottom: 3px;
+}
+
+@media (min-width: 820px) {
+  .courts-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    height: clamp(500px, calc(100svh - var(--nav-h)), 680px);
   }
-  .court-art {
-    min-height: 540px;
+  .courts-hero-visual,
+  .court-blueprint {
+    min-height: 0;
+    height: 100%;
   }
-  .club-strip {
-    justify-content: space-between;
+  .courts-specs-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
-  .club-strip span:nth-child(n + 4) {
-    display: block;
+  .spec-item {
+    border-bottom: 0;
   }
-  .details-grid {
+  .courts-pillars {
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-top: 65px;
   }
-  .details-grid h3 {
-    font-size: 22px;
+  .pillar-card {
+    border-bottom: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .court-stamp {
-    font-size: 28px;
-    padding: 28px;
-  }
-  .shuttle {
-    width: 125px;
-    height: 178px;
+  .pillar-card:last-child {
+    border-right: 0;
   }
 }

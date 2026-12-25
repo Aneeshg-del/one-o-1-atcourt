@@ -1,67 +1,72 @@
-# V0.2.1 verification — 9 October 2026
+# V2.1.0 verification
 
-## Scope and provenance
+## Runtime & dependencies
 
-Candidate extracted from `one-o-1-v0.2-source.zip` into a separate folder. V0.2 remains available unchanged. Byte comparison against that ZIP confirmed `pages.jsx`, `App.jsx`, `main.jsx`, the base/home/coffee/courts CSS and all three reference photographs are unchanged. All non-root dependency records in the lockfile are identical. Only social links, their small shared-style rule/test, version/Node settings and repository/deployment documentation were added or updated.
+- Verified runtime: **Node.js 24.21.0**, **npm 11.19.0**.
+- Stack: React 19, Vite 7.3.7, React Router 7, Motion 12, Lenis smooth scroll, Tailwind CSS v4, Vitest 5.0.3, Testing Library, jsdom 30.1.2.
+- All packages installed cleanly from `package-lock.json` (zero paid APIs, zero external account connections).
 
-## Runtime and install
+## Automated tests
 
-- Verified runtime: **Node 24.21.0**, npm 11.19.0.
-- Fresh `npm ci` from the existing lockfile passed (using the local package cache).
-- The current Node version satisfies every Node engine declaration in the lockfile; zero mismatches.
-- Full-project declared range: `^22.22.2 || ^24.15.0 || >=26.0.0`.
-- Node 24.21.0 is pinned in `.nvmrc` and `.node-version`; `.npmrc` enforces engine compatibility.
-- Other declared Node ranges were not executed. The compatibility correction comes from the locked package declarations, particularly jsdom 30.1.2; it is not a cross-version certification.
+`npm test`: **12 passed, 0 failed** (1 test file: `src/tests/App.test.jsx`):
 
-## Automated tests and build
+- Renders `/`, `/coffee`, and `/courts` with expected `<h1>`, document title/meta description, and focused `#main`.
+- Switches hero flavour environments via pagination tabs, prev/next buttons, and keyboard arrows while keeping the exact headline **“Come for the coffee. Stay for the play.”**
+- Renders the **“One destination, two rhythms.”** narrative (`PAUSE`, `PLAY`, `ONE ADDRESS`) and links to `/coffee` and `/courts`.
+- Adds hero drinks and menu items into the **Prototype Bag** drawer (`₹285 + ₹325 = ₹610`), confirms honest prototype notice, and closes on `Escape`.
+- Renders **Café Philosophy** (`THE BAR`, `THE KITCHEN`, `THE PACE`), **`Jump to Menu (25)`** anchor link, all **25 real Hyderabad menu items**, category filtering (`Hot Coffee` → 4, `All (25)` → 25), and the exact public-listing disclaimer.
+- Opens the `/coffee` lookbook gallery lightbox with `REFERENCE PHOTO · NOT OUR VENUE` and closes on `Escape` with focus restoration.
+- Renders expanded atCOURT club narrative (`THE COURTS`, `THE COACHING`, `THE COMMUNITY`), honest `TBD`/`PENDING` specs, `CONCEPT PASS · 00`, disabled `Booking link coming soon` button, and Kondapur area-only Maps note.
+- Renders **“Stay for a second glass.”** atmosphere section with exact official Instagram URLs (`@oneo1coffee` and `@atcourt.badminton`) and safe announced new-tab attributes.
+- Opens mobile menu via keyboard, closes on `Escape`, and restores toggle focus.
+- Offers SPA recovery link for unknown routes back to `/`.
 
-`npm test`: **10 passed, 0 failed**, one test file. All nine original visitor-journey checks remain; one test verifies both official Instagram destinations, descriptive accessible names and safe announced new-tab behavior.
+## Production build
 
-`npm run build`: **passed**, Vite 7.3.7.
+`npm run build` (**Vite 7.3.7**): passed.
 
 | Output | Uncompressed | Gzip |
 | --- | ---: | ---: |
-| HTML | 0.58 kB | 0.37 kB |
-| CSS | 18.09 kB | 4.96 kB |
-| JavaScript | 400.23 kB | 128.19 kB |
+| `dist/index.html` | 1.22 kB | 0.63 kB |
+| `dist/assets/index-*.css` | 38.95 kB | 8.75 kB |
+| `dist/assets/index-*.js` | 472.80 kB | 151.01 kB |
 
-The build includes `index.html` and static assets. No top-level `404.html` or Pages Functions are present. There are no deployment credentials or service configuration secrets.
+### Packaged drink assets (`public/drinks/` → `dist/drinks/`)
 
-## Direct URL access and browser refresh
+| Asset | Dimensions | Size |
+| --- | ---: | ---: |
+| `iced-vanilla-latte.webp` | 631 × 896 | 73.6 kB |
+| `orange-coco-coffee.webp` | 708 × 762 | 79.9 kB |
+| `banoffee-pie-coffee.webp` | 667 × 847 | 103.1 kB |
+| `honey-lime-black.webp` | 576 × 864 | 84.3 kB |
 
-Local **production preview**, not the Vite development server:
+No top-level `404.html`, `_redirects`, or serverless Functions exist in `dist/`.
 
-| Route | Direct HTTP response | Desktop direct + refresh | Mobile direct + refresh |
-| --- | --- | --- | --- |
-| `/` | 200, React HTML entry | Correct home heading retained | Correct home heading retained |
-| `/coffee` | 200, React HTML entry | Correct café heading retained | Correct café heading retained |
-| `/courts` | 200, React HTML entry | Correct atCOURT heading retained | Correct atCOURT heading retained |
+## Production-preview browser verification (`http://127.0.0.1:4173`)
 
-All six browser refresh checks passed. The recorded before/after headings are in `screenshots/route-refresh-results.json`. This verifies the local production-preview fallback. Cloudflare Pages' documented SPA behavior is described in `DEPLOYMENT.md`; no actual Cloudflare deployment or hosted route test was performed.
+Captured via headless Google Chrome (CDP) against the **production preview**, scrolling each page to settle lazy images and reveals before capture.
 
-## Desktop and mobile captures
+- **Console errors:** `0`
+- **Failed HTTP/asset requests:** `0`
+- **Direct-route & refresh retention:** **6 / 6 passed** (`/` , `/coffee`, `/courts` at both `1366×768` and `390×844` — recorded in `screenshots/route-refresh-results.json`).
 
-Final production build captured at desktop **1366 × 768** and mobile **390 × 844** viewports. Every page was scrolled first so lazy photographs and reveal sections were visible. All six captures reported **no horizontal overflow, all images loaded and zero hidden reveal sections**.
+| Capture | Viewport | Full-Page Height | Overflow | Images Loaded |
+| --- | --- | ---: | --- | --- |
+| `home-desktop.jpg` | 1366 × 768 | 5068 px | None | 6 / 6 |
+| `coffee-desktop.jpg` | 1366 × 768 | 4822 px | None | 4 / 4 |
+| `courts-desktop.jpg` | 1366 × 768 | 2638 px | None | 1 / 1 |
+| `home-mobile.jpg` | 390 × 844 | 7645 px | None | 6 / 6 |
+| `coffee-mobile.jpg` | 390 × 844 | 7758 px | None | 4 / 4 |
+| `courts-mobile.jpg` | 390 × 844 | 3497 px | None | 1 / 1 |
 
-| Page | Desktop full-page dimensions | Mobile full-page dimensions |
-| --- | --- | --- |
-| Home | 1366 × 2535 | 390 × 3616 |
-| Coffee | 1366 × 3028 | 390 × 3804 |
-| Courts | 1366 × 2645 | 390 × 3418 |
+Additional detail captures:
+- `home-hero-desktop.jpg` (`1366×768` opening hero)
+- `courts-hero-desktop.jpg` (`1366×768` opening `/courts` fold — `CONCEPT ILLUSTRATION · NOT OUR VENUE` sits cleanly above `768px`)
+- `bag-drawer-desktop.jpg` (`1366×768` open Prototype Bag drawer with **Iced Vanilla Latte** + **Chicken Pesto Sourdough**, subtotal `₹610`, and honest prototype disclaimer)
 
-`home-hero-desktop.jpg` and `instagram-mobile.jpg` are additional viewport details. Visual spot-checks confirmed retained brand/layout styling and the social links in their location-section context.
+## Limitations & review boundary
 
-## Interaction and content checks
-
-- Mobile Enter opens the menu; Escape closes it and restores toggle focus.
-- Find us retains the `#visit` anchor and closes the menu.
-- Both Instagram hrefs match the owner-supplied URLs; neither account was opened or connected.
-- Link accessible names announce the brand and new tab; links use `noopener noreferrer`.
-- Reference photos and the conceptual court illustration remain labeled as not the venue.
-- The menu retains unconfirmed categories only. Business details, facilities/coaching/community content and bookings remain placeholders; booking remains disabled.
-- No browser console errors reported during final production inspection.
-- Existing reduced-motion behavior, semantic navigation, route focus and responsive page CSS are preserved.
-
-## Review boundary
-
-No code was pushed, no remote repository or external service was connected, no purchase was made and no site was published. This is a local presentation/deployment candidate. Full screen-reader, cross-browser and hosted Cloudflare testing are not claimed. Client-only route metadata and other existing SEO limits are unchanged.
+- Nothing has been pushed to GitHub, purchased, or deployed.
+- Generated beverage WebPs and Unsplash reference photos are illustrative placeholders, not actual venue imagery.
+- Real Safari/iOS WebKit hardware testing and Lighthouse throttled-4G Core Web Vitals profiling are not yet performed.
+- Initial HTML carries shared landing metadata; client navigation updates route titles/descriptions.

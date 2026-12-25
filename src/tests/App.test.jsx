@@ -13,20 +13,20 @@ function renderPage(path = "/") {
   );
 }
 
-describe("Essential visitor journeys", () => {
+describe("101 Cafe × atCOURT V2.1 Experience", () => {
   it.each([
     [
       "/",
       "Come for the coffee. Stay for the play.",
       "One O 1 Coffee & atCOURT",
     ],
-    ["/coffee", "A slower kind of good.", "One O 1 Coffee"],
+    ["/coffee", "Pick your glass.", "One O 1 Coffee"],
     ["/courts", "MAKE YOUR NEXT MOVE.", "atCOURT Badminton"],
   ])(
-    "renders %s with its heading, metadata and focused main content",
+    "renders %s with exact heading, metadata and focused main content",
     (path, heading, title) => {
       renderPage(path);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
         heading,
       );
       expect(document.title).toContain(title);
@@ -37,91 +37,150 @@ describe("Essential visitor journeys", () => {
     },
   );
 
-  it("offers two prominent hero links and navigates between both brands", async () => {
+  it("switches hero flavour environments via pagination, arrows and keyboard while keeping the exact H1", async () => {
     const user = userEvent.setup();
-    renderPage();
+    renderPage("/");
+    const hero = screen.getByRole("region", {
+      name: "Featured One O 1 Coffee beverages",
+    });
+    expect(within(hero).getByText("Iced Vanilla Latte")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("tab", { name: /Orange Coco Coffee/i }),
+    );
+    expect(within(hero).getByText("Orange Coco Coffee")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Come for the coffee. Stay for the play.",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Next flavour" }));
+    expect(within(hero).getByText("Banoffee Pie Coffee")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Previous flavour" }));
+    expect(within(hero).getByText("Orange Coco Coffee")).toBeInTheDocument();
+
+    hero.focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(within(hero).getByText("Iced Vanilla Latte")).toBeInTheDocument();
+  });
+
+  it("renders the One destination, two rhythms editorial story on Home", () => {
+    renderPage("/");
+    const story = screen.getByRole("region", {
+      name: "One destination, two rhythms",
+    });
+    expect(within(story).getByText("PAUSE")).toBeInTheDocument();
+    expect(within(story).getByText("PLAY")).toBeInTheDocument();
+    expect(within(story).getByText("ONE ADDRESS")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Explore Coffee" }),
+      within(story).getByRole("link", { name: /Explore Café/i }),
     ).toHaveAttribute("href", "/coffee");
     expect(
-      screen.getByRole("link", { name: "Explore Courts" }),
+      within(story).getByRole("link", { name: /Explore Courts/i }),
     ).toHaveAttribute("href", "/courts");
-    await user.click(screen.getByRole("link", { name: "Explore Coffee" }));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "A slower",
-    );
-    await user.click(
-      screen.getByRole("link", { name: "The courts", exact: true }),
-    );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "MAKE YOUR",
-    );
-    expect(
-      screen.getByRole("link", { name: "The courts", exact: true }),
-    ).toHaveAttribute("aria-current", "page");
   });
 
-  it("opens the menu by keyboard, closes with Escape and returns focus", async () => {
+  it("supports adding hero drinks and menu items to the prototype bag drawer", async () => {
     const user = userEvent.setup();
-    renderPage();
-    const toggle = screen.getByRole("button", { name: "Menu", exact: true });
-    toggle.focus();
-    await user.keyboard("{Enter}");
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    renderPage("/");
+
+    const hero = screen.getByRole("region", {
+      name: "Featured One O 1 Coffee beverages",
+    });
+    await user.click(within(hero).getByRole("button", { name: /Add to bag/i }));
+    expect(
+      screen.getByRole("button", { name: "Open order preview bag (1 items)" }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Add Chicken Pesto Sourdough to bag",
+      }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Open order preview bag (2 items)" }),
+    );
+
+    const dialog = screen.getByRole("dialog", { name: "Order preview bag" });
+    expect(within(dialog).getByText("₹610")).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(/Prototype order list only/i),
+    ).toBeInTheDocument();
+
     await user.keyboard("{Escape}");
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(toggle).toHaveFocus();
+    expect(
+      screen.queryByRole("dialog", { name: "Order preview bag" }),
+    ).not.toBeInTheDocument();
   });
 
-  it("closes the menu after route navigation or Find us", async () => {
+  it("renders Café Philosophy, Jump to Menu link and all 25 real Hyderabad menu items on /coffee", async () => {
     const user = userEvent.setup();
-    renderPage();
-    await user.click(screen.getByRole("button", { name: "Menu", exact: true }));
-    await user.click(
-      screen.getByRole("link", { name: "The coffee", exact: true }),
-    );
+    renderPage("/coffee");
     expect(
-      screen.getByRole("button", { name: "Menu", exact: true }),
-    ).toHaveAttribute("aria-expanded", "false");
-    await user.click(screen.getByRole("button", { name: "Menu", exact: true }));
-    await user.click(screen.getByRole("link", { name: "Find us" }));
+      screen.getByRole("link", { name: /Jump to Menu/i }),
+    ).toHaveAttribute("href", "#menu");
+    const phil = screen.getByRole("region", { name: "Café philosophy" });
+    expect(within(phil).getByText("THE BAR")).toBeInTheDocument();
+    expect(within(phil).getByText("THE KITCHEN")).toBeInTheDocument();
+    expect(within(phil).getByText("THE PACE")).toBeInTheDocument();
+
     expect(
-      screen.getByRole("button", { name: "Menu", exact: true }),
-    ).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById("visit")).toHaveFocus();
+      screen.getByText(
+        "Sample menu & pricing sourced from public listing — confirm latest in-store.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(25);
+
+    await user.click(screen.getByRole("tab", { name: /Hot Coffee/i }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    expect(screen.getByText("Honey Cinnamon Latte")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /All \(25\)/i }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(25);
   });
 
-  it("keeps booking disabled and identifies the area-only map", () => {
+  it("opens the /coffee lookbook lightbox and closes on Escape", async () => {
+    const user = userEvent.setup();
+    renderPage("/coffee");
+    const trigger = screen.getByRole("button", {
+      name: /Inspect reference photo 1/i,
+    });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog");
+    expect(
+      within(dialog).getByText("REFERENCE PHOTO · NOT OUR VENUE"),
+    ).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("renders expanded atCOURT club narrative, honest specs and disabled booking", () => {
     renderPage("/courts");
+    const narrative = screen.getByRole("region", { name: "Club narrative" });
+    expect(within(narrative).getByText("THE COURTS")).toBeInTheDocument();
+    expect(within(narrative).getByText("THE COACHING")).toBeInTheDocument();
+    expect(within(narrative).getByText("THE COMMUNITY")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Booking link coming soon" }),
+      within(narrative).getByText("Court count & surface: TBD"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Booking link coming soon/i }),
     ).toBeDisabled();
-    expect(
-      screen.getByRole("link", { name: "Plan your game" }),
-    ).toHaveAttribute("href", "#booking");
+    expect(screen.getByText("CONCEPT PASS · 00")).toBeInTheDocument();
+    expect(screen.getByText("TBD")).toBeInTheDocument();
+    expect(screen.getByText("PENDING")).toBeInTheDocument();
     expect(
       screen.getByText("Area map only — venue pin pending."),
     ).toBeInTheDocument();
   });
 
-  it("labels every reference photo and presents unconfirmed menu categories", () => {
-    renderPage("/coffee");
-    const figures = screen.getAllByRole("figure");
-    figures.forEach((figure) =>
-      expect(
-        within(figure).getByText("REFERENCE PHOTO · NOT OUR VENUE"),
-      ).toBeInTheDocument(),
-    );
+  it("renders Stay for a second glass atmosphere section with safe official Instagram links", () => {
+    renderPage("/");
     expect(
-      screen.getAllByText("Menu details awaiting confirmation."),
-    ).toHaveLength(3);
-    expect(
-      screen.getByRole("link", { name: "Discover the menu" }),
-    ).toHaveAttribute("href", "#menu");
-  });
+      screen.getByRole("heading", { name: /Stay for a second glass/i }),
+    ).toBeInTheDocument();
 
-  it("provides named official Instagram links with safe new-tab behavior", () => {
-    renderPage();
     const coffee = screen.getByRole("link", {
       name: "One O 1 Coffee on Instagram (opens in a new tab)",
       exact: true,
@@ -145,15 +204,27 @@ describe("Essential visitor journeys", () => {
     }
   });
 
-  it("offers a recovery link for unknown routes", async () => {
+  it("opens the mobile menu, closes with Escape and restores focus", async () => {
+    const user = userEvent.setup();
+    renderPage("/");
+    const toggle = screen.getByRole("button", { name: "Menu", exact: true });
+    toggle.focus();
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await user.keyboard("{Escape}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
+  });
+
+  it("offers recovery link for unknown routes", async () => {
     const user = userEvent.setup();
     renderPage("/missing");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Page not found.",
     );
-    await user.click(screen.getByRole("link", { name: "Back to our place" }));
+    await user.click(screen.getByRole("link", { name: /Back to our place/i }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Come for",
+      "Come for the coffee. Stay for the play.",
     );
   });
 });

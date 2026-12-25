@@ -1,0 +1,483 @@
+/* Cinematic Flavour Hero + Organic SVG Liquid Wave Transitions */
+.flavour-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  height: clamp(640px, 100svh, 960px);
+  overflow: hidden;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.liquid-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.flavour-incoming-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  will-change: clip-path;
+}
+
+.liquid-wave-gloss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9;
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.25));
+}
+
+.flavour-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.flavour-halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+/* Oversized heavyweight condensed typography BEHIND the beverage glass */
+.flavour-word-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 2vw;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+.flavour-display-word {
+  font-family: var(--font-display);
+  font-size: clamp(92px, 24vw, 350px);
+  line-height: 0.84;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--flavour-type);
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0.92;
+  transform: translateY(-6%);
+}
+
+/* Subtle ambient floating depth motes */
+@keyframes mote-drift {
+  0%,
+  100% {
+    margin-top: 0;
+    opacity: 0.52;
+  }
+  50% {
+    margin-top: -12px;
+    opacity: 0.88;
+  }
+}
+
+.flavour-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flavour-mote {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(0.4px);
+  animation-name: mote-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  opacity: 0.6;
+}
+
+.flavour-mote--pill {
+  transform-origin: center;
+}
+
+.flavour-hero.is-idle .flavour-mote,
+.flavour-hero.is-idle .flavour-beverage-float {
+  animation-play-state: paused;
+}
+
+/* Centered photorealistic beverage glass */
+@keyframes beverage-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.flavour-beverage-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+  padding-top: 28px;
+}
+
+.flavour-beverage-float {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 58%;
+  will-change: transform;
+}
+
+.flavour-beverage-float.is-floating {
+  animation-name: beverage-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.flavour-beverage-float img {
+  height: 100%;
+  width: auto;
+  max-width: 82vw;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.28));
+}
+
+.flavour-contact-shadow {
+  position: absolute;
+  bottom: -14px;
+  width: 58%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.36) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Lower-left product details + Lower-right ordering controls */
+.flavour-hud {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  padding: 0 var(--gutter) 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  will-change: transform, opacity;
+}
+
+.flavour-info-left {
+  max-width: 340px;
+}
+
+.flavour-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.flavour-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--flavour-badge);
+  color: var(--flavour-fg);
+}
+
+.flavour-pill--bestseller {
+  background: var(--flavour-cta-bg);
+  color: var(--flavour-cta-fg);
+}
+
+.flavour-title {
+  font-family: var(--font-cond);
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: var(--flavour-fg);
+}
+
+.flavour-desc {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--flavour-muted);
+}
+
+.flavour-concept-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flavour-muted);
+  opacity: 0.8;
+}
+
+.flavour-order-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.flavour-price-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.flavour-price-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flavour-muted);
+}
+
+.flavour-price {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1;
+  color: var(--flavour-fg);
+}
+
+.flavour-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flavour-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--flavour-cta-bg);
+  color: var(--flavour-cta-fg);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.flavour-cta:hover {
+  transform: translateY(-2px);
+}
+
+.flavour-cta:active {
+  transform: scale(0.97);
+}
+
+.flavour-menu-link {
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1.5px solid currentColor;
+  padding: 4px 0;
+  color: var(--flavour-fg);
+}
+
+/* Persistent exact destination headline tucked cleanly beneath the floating header */
+.flavour-headline-bar {
+  position: absolute;
+  top: calc(var(--nav-h) + 6px);
+  left: 0;
+  right: 0;
+  padding: 0 var(--gutter);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.flavour-site-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(12.5px, 1.3vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  opacity: 0.92;
+  transition: color 0.35s ease;
+}
+
+/* Bottom Controls & Pagination */
+.flavour-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(18, 10, 6, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff8ee;
+  max-width: calc(100vw - 24px);
+}
+
+.flavour-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.flavour-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.flavour-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flavour-dot {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 6px 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.68;
+  transition: opacity 0.2s ease;
+}
+
+.flavour-dot.is-active {
+  opacity: 1;
+}
+
+.flavour-dot-bar {
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: width 0.28s ease;
+}
+
+.flavour-dot.is-active .flavour-dot-bar {
+  width: 32px;
+}
+
+.flavour-dot-name {
+  display: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.flavour-pause-btn {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 0 12px;
+  height: 30px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.flavour-pause-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (min-width: 820px) {
+  .flavour-beverage-float {
+    height: 70%;
+    transform: translateY(-2%);
+  }
+  .flavour-hud {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 var(--gutter) 82px;
+  }
+  .flavour-order-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .flavour-price-block {
+    align-items: flex-end;
+  }
+  .flavour-dot.is-active .flavour-dot-name {
+    display: inline;
+  }
+}
+
+@media (min-width: 820px) and (max-height: 820px) {
+  .flavour-beverage-float {
+    height: 60%;
+    transform: translateY(-4%);
+  }
+}
+
+@media (max-width: 819px) {
+  .flavour-beverage-stage {
+    align-items: flex-start;
+    padding-top: 86px;
+  }
+  .flavour-beverage-float {
+    height: 46%;
+  }
+  .flavour-word-wrap {
+    align-items: flex-start;
+    padding-top: 165px;
+  }
+  .flavour-display-word {
+    font-size: clamp(82px, 27vw, 138px);
+    transform: none;
+  }
+  .flavour-hud {
+    padding-bottom: 84px;
+  }
+}
